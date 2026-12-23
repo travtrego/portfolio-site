@@ -133,6 +133,12 @@ export const funStuff: Project[] = [
       "Airframe build",
       "GitHub Actions CI",
     ],
+    images: [
+      {
+        src: "/projects/wildlife-drone/coyote-1700-plan.png",
+        alt: "Coyote-1700 hexacopter top-down plan: 1700mm wheelbase, six motors with CW/CCW rotation, 72mm rotor tip gap",
+      },
+    ],
     nextSteps: [
       "Next real-hardware gate for the X500: inventory and assemble the reference aircraft, then actually record the props-off bench checklist that today exists only as a written plan",
       "For Coyote, the frame is still a design estimate — next is buying and measuring one real fold joint and arm tube before committing to CAD",
@@ -194,6 +200,12 @@ export const dataProjects: Project[] = [
       "The first project in an ongoing machine-learning learning path (regression, decision trees, random forests, and neural networks are planned next). Predicts one of three Iris species from four flower measurements using K-Nearest Neighbors, built two ways: a guided learning notebook walking from EDA through cross-validation, and a five-task independent assessment notebook. Starts with an 80/20 stratified split and a baseline K=3 vs. K=5 comparison, then adds a StandardScaler — fit on training data only, since KNN is distance-based and scale differences would otherwise distort which neighbors count as nearest — wrapped into a pipeline. K itself is chosen by sweeping both odd and even values from 1 to 20 through 5-fold cross-validation on the training data alone, never touching the test set until a final K is picked. Both notebooks reported 100% accuracy on their held-out 30-flower test split and correctly classified an unseen flower never present in training — worth stating carefully: that's a result for one small test sample, not a guarantee of generalization.",
     github: "https://github.com/travtrego/machine-learning-journey",
     tags: ["Python", "pandas", "scikit-learn", "KNN classification", "Cross-validation", "Google Colab"],
+    images: [
+      {
+        src: "/projects/iris-classification/petal-scatter.png",
+        alt: "The three Iris species plotted by petal length and width — setosa cleanly separated, versicolor and virginica close enough to need a real classifier",
+      },
+    ],
     nextSteps: [
       "Having picked K through cross-validation rather than a single train/test split here, the same pipeline pattern carries directly into the regression and decision-tree projects already planned next",
       "Now that scaling is wired into a pipeline instead of applied by hand, it's a one-line swap to compare KNN against a model that doesn't need scaling at all, like a decision tree",
