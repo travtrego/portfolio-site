@@ -504,8 +504,6 @@ export const learningPlan: LearningGroup[] = [
       "Claude Academy — Introduction to Agent Skills",
       "Hugging Face — LLM Course",
       "Hugging Face — AI Agents Course",
-      "DeepLearning.AI — Multi AI Agent Systems",
-      "DataCamp — Developing AI Applications with the OpenAI & Anthropic APIs",
     ],
   },
   {
