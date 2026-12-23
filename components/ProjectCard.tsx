@@ -15,7 +15,7 @@ export default function ProjectCard({ project, accent }: { project: Project; acc
   const textContent = (
     <>
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-lg font-bold">{project.title}</h3>
+        <p className="eyebrow">Project overview</p>
         {project.comingSoon && (
           <span className="shrink-0 rounded-full border border-dashed border-[var(--border)] px-2 py-0.5 text-xs text-[var(--muted)]">
             In progress
@@ -35,7 +35,7 @@ export default function ProjectCard({ project, accent }: { project: Project; acc
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full px-3 py-1 text-xs font-bold shadow-sm transition-transform hover:-translate-y-0.5"
+              className="px-3 py-1 text-xs font-semibold"
               style={{ backgroundColor: accent, color: "var(--on-accent)" }}
             >
               {project.demoLabel ?? "Live demo"} ↗
@@ -46,7 +46,7 @@ export default function ProjectCard({ project, accent }: { project: Project; acc
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border-2 px-3 py-1 text-xs font-bold transition-transform hover:-translate-y-0.5"
+              className="border-b px-1 py-1 text-xs font-semibold"
               style={{ borderColor: accent, color: accent }}
             >
               GitHub ↗
@@ -55,7 +55,7 @@ export default function ProjectCard({ project, accent }: { project: Project; acc
           {project.caseStudy && (
             <Link
               href={project.caseStudy}
-              className="rounded-full border-2 border-dashed px-3 py-1 text-xs font-bold transition-transform hover:-translate-y-0.5"
+              className="border-b px-1 py-1 text-xs font-semibold"
               style={{ borderColor: accent, color: accent }}
             >
               Case study →
@@ -68,8 +68,7 @@ export default function ProjectCard({ project, accent }: { project: Project; acc
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full px-2 py-0.5 text-xs font-semibold"
-              style={{ backgroundColor: accent, color: "var(--on-accent)" }}
+              className="border border-[var(--border)] px-2 py-1 text-xs font-medium text-[var(--muted)]"
             >
               {tag}
             </span>
@@ -162,15 +161,14 @@ export default function ProjectCard({ project, accent }: { project: Project; acc
     <>
       {project.comingSoon ? (
         <div
-          className="rounded-2xl border-2 border-dashed bg-[var(--card)] p-5"
+          className="border border-dashed bg-[var(--card)] p-6"
           style={{ borderColor: accent }}
         >
           {content}
         </div>
       ) : (
         <div
-          className="project-card rounded-2xl border-2 bg-[var(--card)] p-5 transition-transform hover:-translate-y-1 hover:rotate-[-0.3deg]"
-          style={{ borderColor: accent, boxShadow: `5px 5px 0 0 ${accent}` }}
+          className="project-card bg-[var(--card)] border border-[var(--border)] p-6"
         >
           {content}
         </div>

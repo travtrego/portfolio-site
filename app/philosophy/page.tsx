@@ -1,5 +1,3 @@
-const accent = "var(--accent-philosophy)";
-
 type Article = {
   title: string;
   year: number;
@@ -170,54 +168,39 @@ const authors: Author[] = [
   },
 ];
 
+const authorId = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 export default function PhilosophyPage() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
-      <div
-        className="rounded-2xl border-2 p-5"
-        style={{ borderColor: accent, backgroundColor: `color-mix(in srgb, ${accent} 8%, transparent)` }}
-      >
-        <h1 className="text-3xl font-extrabold" style={{ color: accent }}>
-          Fitness Philosophy Rediscovered During Recovery
-        </h1>
-        <p className="mt-3 text-[var(--muted)]">
+    <main className="site-shell">
+      <header className="editorial-page-header">
+        <p className="eyebrow">Reading / Philosophy</p>
+        <h1>Fitness Philosophy Rediscovered During Recovery</h1>
+        <p>
           Old T-Nation &quot;Powerful Words&quot; columns I kept coming back to during a rough stretch, when training
           was one of the few things that made sense. The originals are slowly disappearing from the web, so this is a
           preserved summary and the lines that actually stuck, grouped by the writers who wrote them — not just a link
           that might rot.
         </p>
-      </div>
-
-      <div className="mt-10 space-y-12">
-        {authors.map((author) => (
-          <section key={author.name}>
-            <h2 className="text-2xl font-extrabold" style={{ color: accent }}>
-              {author.name}
-            </h2>
-            <div className="mt-4 space-y-4">
-              {author.articles.map((article) => (
-                <div
-                  key={article.title}
-                  className="rounded-2xl border-2 bg-[var(--card)] p-5"
-                  style={{ borderColor: accent, boxShadow: `5px 5px 0 0 ${accent}` }}
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-lg font-bold">{article.title}</h3>
-                    <span className="text-sm font-semibold text-[var(--muted)]">{article.year}</span>
-                  </div>
-                  <p className="mt-2 text-sm text-[var(--muted)]">{article.summary}</p>
-                  <ul className="mt-4 space-y-2 border-t border-dashed border-[var(--border)] pt-4">
-                    {article.quotes.map((quote) => (
-                      <li key={quote} className="pl-4 text-sm italic text-[var(--foreground)]" style={{ borderLeft: `3px solid ${accent}` }}>
-                        &ldquo;{quote}&rdquo;
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+      </header>
+      <div className="philosophy-layout">
+        <aside className="philosophy-index" aria-label="Authors">
+          <p className="eyebrow">By author</p>
+          {authors.map(author => <a key={author.name} href={`#${authorId(author.name)}`}>{author.name}</a>)}
+        </aside>
+        <div>{authors.map((author) => (
+          <section className="philosophy-author" key={author.name} id={authorId(author.name)}>
+            <h2>{author.name}</h2>
+            {author.articles.map(article => (
+              <article key={article.title} className="philosophy-article">
+                <p className="eyebrow">{article.year}</p>
+                <h3>{article.title}</h3>
+                <p>{article.summary}</p>
+                <div className="philosophy-quotes" aria-label="Selected quotations">{article.quotes.map(quote => <blockquote key={quote}>&ldquo;{quote}&rdquo;</blockquote>)}</div>
+              </article>
+            ))}
           </section>
-        ))}
+        ))}</div>
       </div>
     </main>
   );
