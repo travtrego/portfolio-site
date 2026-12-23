@@ -178,3 +178,58 @@ button{cursor:pointer}
 .editorial-case-copy{margin-top:17px;color:var(--muted);line-height:1.7}
 .editorial-case-copy>*+*{margin-top:14px}
 .editorial-case-copy strong{color:var(--foreground)}
+
+/* Screenshots and editorial cards must show their full content at narrow widths. */
+.project-teaser{display:block;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+.project-heading>div{min-width:0}
+.project-heading h3,.editorial-page-header h1,.section-heading h2{overflow-wrap:anywhere}
+.project-arrow{flex-shrink:0}
+.project-actions>*{min-width:0;overflow-wrap:anywhere}
+.project-art--image{
+  aspect-ratio:var(--image-ratio,3 / 2);
+  max-height:clamp(300px,42vw,570px);
+  background:radial-gradient(ellipse at center,var(--card) 35%,color-mix(in srgb,var(--card) 88%,var(--border)) 100%);
+}
+.editorial-project--featured .project-art--image{
+  aspect-ratio:var(--image-ratio,16 / 9);
+  max-height:570px;
+}
+.project-art--image .project-art-image{object-fit:contain;object-position:center;padding:clamp(4px,1vw,16px)}
+.editorial-project-link:hover .project-art-image{transform:none}
+.project-art--portrait{max-height:clamp(330px,42vw,580px)}
+.editorial-project--featured .project-art--portrait{max-height:570px}
+.project-art--placeholder,.editorial-project--featured .project-art--placeholder{aspect-ratio:auto;overflow:visible}
+.project-art-placeholder{position:relative;min-height:260px;gap:20px;height:100%;overflow-wrap:anywhere}
+.project-art-placeholder strong{line-height:1.12}
+.project-art-placeholder--game{
+  color:#d7e6e7;
+  min-height:290px;
+  background:radial-gradient(ellipse at 70% 30%,#244758 0%,#172f3b 70%);
+}
+.game-artwork{display:block;width:min(100%,230px);height:auto;align-self:center;color:#9cb7c1;margin:-5px auto}
+.project-art-placeholder--game strong{font-size:clamp(1.6rem,3.1vw,2.8rem)}
+/* Long tokens or oversized child elements must not push the page off-screen. */
+main,article,section,aside,.site-shell,.editorial-grid,.editorial-project,.editorial-case-copy,.about-grid>*{min-width:0}
+main p,main h1,main h2,main h3,main li,main dd,main dt,main blockquote,main a,footer a{overflow-wrap:anywhere}
+.more-project-link{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto}
+.more-project-link>*{min-width:0;overflow-wrap:anywhere}
+.discipline-grid>a.discipline-tile p,.discipline-grid>a.discipline-tile strong{max-width:100%;padding-right:1.4rem;overflow-wrap:anywhere}
+.discipline-grid>a.discipline-tile{min-width:0}
+.editorial-case-copy pre{max-width:100%;overflow:auto}
+.editorial-case-copy img,.editorial-case-copy video{max-width:100%;height:auto}
+@media(max-width:760px){
+  .hero-copy h1{font-size:clamp(2.55rem,11vw,5.7rem);line-height:1;overflow-wrap:anywhere}
+  .site-header .header-inner{gap:8px}
+  .wordmark{min-width:0;white-space:normal;font-size:.8rem;line-height:1.2;gap:8px}
+  .wordmark-symbol{flex-shrink:0}
+  .nav-mobile-toggle{flex-shrink:0}
+  .editorial-project--featured .project-art--image,.project-art--image{aspect-ratio:var(--image-ratio,3 / 2);max-height:480px}
+  .project-art--portrait,.editorial-project--featured .project-art--portrait{max-height:min(480px,115vw)}
+  .project-art-placeholder--game{min-height:220px;padding:7%}
+  .game-artwork{width:min(100%,180px)}
+  .project-art-placeholder strong{font-size:clamp(1.5rem,6vw,2rem)}
+  .more-project-link{grid-template-columns:minmax(0,1fr) auto}
+  .philosophy-layout{grid-template-columns:minmax(0,1fr)}
+}
+.project-detail-image{aspect-ratio:var(--image-ratio,4 / 3);max-height:380px}
+@media(max-width:639px){.project-detail-image{max-height:420px}}

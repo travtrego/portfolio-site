@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import { projectImageShapes } from "@/lib/project-image-shapes";
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/content";
@@ -110,20 +111,21 @@ export default function ProjectCard({ project, accent }: { project: Project; acc
   );
 
   const imageContent = project.images && project.images.length > 0 && (
-    <div className="-mx-1 mt-4 flex snap-x gap-2 overflow-x-auto px-1 pb-1 sm:col-start-2 sm:row-start-1 sm:row-end-3 sm:mx-0 sm:mt-0 sm:w-52 sm:flex-col sm:overflow-visible sm:p-0">
+    <div className="project-detail-gallery mt-4 grid min-w-0 gap-3 sm:col-start-2 sm:row-start-1 sm:row-end-3 sm:mt-0">
       {project.images.map((image) => (
         <button
           key={image.src}
           type="button"
           onClick={() => setLightbox(image)}
-          className="group relative aspect-[4/3] shrink-0 grow basis-[70%] snap-start cursor-zoom-in overflow-hidden rounded-lg border-2 border-[var(--border)] bg-[var(--background)] sm:w-full sm:grow-0 sm:basis-auto"
+          className="project-detail-image group relative w-full cursor-zoom-in overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]"
+          style={projectImageShapes[image.src] ? { "--image-ratio": projectImageShapes[image.src].join(" / ") } as CSSProperties : undefined}
         >
           <Image
             src={image.src}
             alt={image.alt}
             fill
-            sizes="(min-width: 640px) 208px, 50vw"
-            className="object-contain"
+            sizes="(min-width: 640px) 208px, 100vw"
+            className="object-contain p-1"
           />
           <span className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all group-hover:bg-black/40 group-hover:opacity-100">
             <svg
@@ -149,7 +151,7 @@ export default function ProjectCard({ project, accent }: { project: Project; acc
 
   const content = (
     <div
-      className={hasImages ? "sm:grid sm:grid-cols-[minmax(0,1fr)_13rem] sm:items-start sm:gap-x-6" : ""}
+      className={hasImages ? "min-w-0 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,13rem)] sm:items-start sm:gap-x-6" : "min-w-0"}
     >
       <div className="min-w-0 sm:col-start-1 sm:row-start-1">{textContent}</div>
       {imageContent}
