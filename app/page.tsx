@@ -26,6 +26,11 @@ export default function Home() {
               </Link>
             </li>
             <li>
+              <Link href="/video-games" className="font-semibold underline decoration-2 underline-offset-4" style={{ color: "var(--accent-games)" }}>
+                Video games
+              </Link>
+            </li>
+            <li>
               <Link href="/data-science" className="font-semibold underline decoration-2 underline-offset-4" style={{ color: "var(--accent-data)" }}>
                 Data science
               </Link>

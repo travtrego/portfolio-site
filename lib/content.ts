@@ -143,7 +143,6 @@ export const funStuff: Project[] = [
       "Next real-hardware gate for the X500: inventory and assemble the reference aircraft, then actually record the props-off bench checklist that today exists only as a written plan",
       "For Coyote, the frame is still a design estimate — next is buying and measuring one real fold joint and arm tube before committing to CAD",
     ],
-    comingSoon: true,
   },
   {
     title: "Phillies Prospect Pulse",
@@ -318,7 +317,6 @@ export const videoGames: Project[] = [
       "Game AI",
       "Data-driven design",
     ],
-    comingSoon: true,
   },
 ];
 
