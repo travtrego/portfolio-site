@@ -160,6 +160,24 @@ export const funStuff: Project[] = [
       "Now that the audit-log pattern (one write, two tables, always in sync) is proven out, future projects can reuse it anywhere mutations need a paper trail",
     ],
   },
+  {
+    title: "Wildlife Drone Program",
+    summary:
+      "Building both the aircraft and the autonomy stack behind a deliberately homegrown goal: spotting the coyotes that move through the neighborhood, from the air.",
+    description:
+      "A hardware build and a software program at the same time. Three airframes — an X500 V2 as the proving platform, a Fighter 2430 VTOL for long-endurance mapping, and an RJX1300H hexacopter, the largest of the three, for close-range multi-sensor work — assembled and bench-tested rather than bought turnkey, with a Jetson companion computer carrying the perception load. The software runs PX4 and MAVSDK under one hard rule: flight-critical authority stays on the autopilot, covering geofence, return-to-home, battery and link-loss failsafes, while mission logic and inference stay on the companion computer. The current milestone is simulation-only — an arm/takeoff/loiter/land smoke mission against PX4 SITL, a config layer written to import no MAVSDK at all so it unit-tests in CI with no simulator or vehicle present, and an address check that refuses anything but loopback, so the smoke mission structurally cannot be pointed at a real aircraft.",
+    github: "https://github.com/travtrego/Wildlife-Drone-Program",
+    tags: [
+      "PX4 / MAVSDK",
+      "Python",
+      "ROS 2",
+      "Jetson companion compute",
+      "Computer vision",
+      "Airframe build",
+      "GitHub Actions CI",
+    ],
+    comingSoon: true,
+  },
 ];
 
 export const dataProjects: Project[] = [
@@ -374,24 +392,6 @@ export const comingSoonProjects: Project[] = [
     tags: ["Python", "Computer vision", "CNN / transfer learning", "Image classification"],
     images: [
       { src: "/projects/right-whale-classifier/whale-photo.jpg", alt: "A North Atlantic right whale underwater, its head callosities visible, with a diver for scale" },
-    ],
-    comingSoon: true,
-  },
-  {
-    title: "Wildlife Drone Program",
-    summary:
-      "Building both the aircraft and the autonomy stack behind a deliberately homegrown goal: spotting the coyotes that move through the neighborhood, from the air.",
-    description:
-      "A hardware build and a software program at the same time. Three airframes \u2014 an X500 V2 as the proving platform, a Fighter 2430 VTOL for long-endurance mapping, and an RJX1300H hexacopter, the largest of the three, for close-range multi-sensor work \u2014 assembled and bench-tested rather than bought turnkey, with a Jetson companion computer carrying the perception load. The software runs PX4 and MAVSDK under one hard rule: flight-critical authority stays on the autopilot, covering geofence, return-to-home, battery and link-loss failsafes, while mission logic and inference stay on the companion computer. The current milestone is simulation-only \u2014 an arm/takeoff/loiter/land smoke mission against PX4 SITL, a config layer written to import no MAVSDK at all so it unit-tests in CI with no simulator or vehicle present, and an address check that refuses anything but loopback, so the smoke mission structurally cannot be pointed at a real aircraft.",
-    github: "https://github.com/travtrego/Wildlife-Drone-Program",
-    tags: [
-      "PX4 / MAVSDK",
-      "Python",
-      "ROS 2",
-      "Jetson companion compute",
-      "Computer vision",
-      "Airframe build",
-      "GitHub Actions CI",
     ],
     comingSoon: true,
   },
