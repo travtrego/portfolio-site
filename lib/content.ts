@@ -117,6 +117,29 @@ export const apps: Project[] = [
 
 export const funStuff: Project[] = [
   {
+    title: "Wildlife Drone Program",
+    summary:
+      "Three aircraft and a human-in-the-loop authorization system: a companion computer can only ever request a flight action, continuously re-validated against live telemetry, with the autopilot keeping every safety-critical call.",
+    description:
+      "Three airframes, built and flown in simulation under one hard rule: PX4 keeps every flight-critical decision — stabilization, geofence, battery/link failsafes, return-to-launch, pilot override — while a Jetson companion computer can only ever request an action. The X500 V2 is the reference test platform; the Fighter 2430 is a separate lift-and-cruise VTOL for endurance mapping; Coyote is the wildlife-sensing hexacopter, now built around a custom-designed Coyote-1700 carbon frame adopted on December 20, 2026 in place of an earlier off-the-shelf candidate — still a design estimate only, with nothing bought, cut, fitted, weighed, or load-tested beyond one fold joint and one arm tube ordered just to measure. The newest and most substantial piece is Coyote's operator-delegation system: the companion may only act under an explicit, continuously re-validated grant from a human operator, and a deterministic state machine revokes that grant the instant telemetry goes stale, the pilot takes manual control, PX4 enters a recovery mode, a failsafe fires, or the grant-command link itself drops — every revocation queuing a ground alert so the operator is told why, not left to guess. That loop was observed working end-to-end in PX4 SITL: grant, revoke, and refusal on the ground, plus one grant held through a 3-meter Gazebo hover and automatically revoked the moment the aircraft landed. The Fighter VTOL's mission-upload path hit a real dead end first — the standard MAVSDK Mission plugin rejected the survey plan outright — so the upload was rebuilt on raw MAVLink encoding instead, which then passed a full SITL upload-and-read-back: 31 mission items, both VTOL transitions, zero PX4 warnings. None of this has flown on real hardware yet, and the project's own status page is blunt about it: a milestone doesn't get checked off from a plan, a vendor spec, or a passing CI run, only from a logged bench test or flight.",
+    github: "https://github.com/travtrego/Wildlife-Drone-Program",
+    tags: [
+      "PX4 / MAVSDK",
+      "Python",
+      "Human-in-the-loop delegation",
+      "Jetson companion compute",
+      "ROS 2",
+      "Computer vision",
+      "Airframe build",
+      "GitHub Actions CI",
+    ],
+    nextSteps: [
+      "Next real-hardware gate for the X500: inventory and assemble the reference aircraft, then actually record the props-off bench checklist that today exists only as a written plan",
+      "For Coyote, the frame is still a design estimate — next is buying and measuring one real fold joint and arm tube before committing to CAD",
+    ],
+    comingSoon: true,
+  },
+  {
     title: "Phillies Prospect Pulse",
     summary:
       "A self-updating farm-system dashboard with a custom prospect ranking model and a Claude-powered chat assistant that reasoned over the live database.",
@@ -159,24 +182,6 @@ export const funStuff: Project[] = [
       "Having modeled a real phase state machine here, that same pattern is reusable for any workflow-tracking app, not just cultivation",
       "Now that the audit-log pattern (one write, two tables, always in sync) is proven out, future projects can reuse it anywhere mutations need a paper trail",
     ],
-  },
-  {
-    title: "Wildlife Drone Program",
-    summary:
-      "Building both the aircraft and the autonomy stack behind a deliberately homegrown goal: spotting the coyotes that move through the neighborhood, from the air.",
-    description:
-      "A hardware build and a software program at the same time. Three airframes — an X500 V2 as the proving platform, a Fighter 2430 VTOL for long-endurance mapping, and an RJX1300H hexacopter, the largest of the three, for close-range multi-sensor work — assembled and bench-tested rather than bought turnkey, with a Jetson companion computer carrying the perception load. The software runs PX4 and MAVSDK under one hard rule: flight-critical authority stays on the autopilot, covering geofence, return-to-home, battery and link-loss failsafes, while mission logic and inference stay on the companion computer. The current milestone is simulation-only — an arm/takeoff/loiter/land smoke mission against PX4 SITL, a config layer written to import no MAVSDK at all so it unit-tests in CI with no simulator or vehicle present, and an address check that refuses anything but loopback, so the smoke mission structurally cannot be pointed at a real aircraft.",
-    github: "https://github.com/travtrego/Wildlife-Drone-Program",
-    tags: [
-      "PX4 / MAVSDK",
-      "Python",
-      "ROS 2",
-      "Jetson companion compute",
-      "Computer vision",
-      "Airframe build",
-      "GitHub Actions CI",
-    ],
-    comingSoon: true,
   },
 ];
 
